@@ -3,6 +3,8 @@
 The Flow is based on two types: Context structure which contains flow state and the FlowStep function which takes a Context instance as input and returns a (new) Context instance as output (doing some useful actions in between):
 `public delegate Flow.Context FlowStep(Flow.Context context);`
 
+So flow could be imagined something like this: Initial Context -> Step1 -> Context2 -> Step2 -> Context3 ->... -> Final Context
+
 Context holds 4 objects (maybe nulls): 
 * Selenium driver instance - created as first step in any flow and used in subsequent steps to call the actual Selenium functionality
 * Selenium remote web element (if any) retrieved by the Selenium driver in a flow step
@@ -27,7 +29,7 @@ public Context Bind(FlowStep step)
     }
 }
 ```
-This is the place where flow steps get actually executed, wrapped inside try-catch block, in case no problems have occurred. Otherwise the remaining steps are bypassed - the flow gets "short circuited" - and returns the context produced by failed step. So unit test code will not create a flow by calling FlowStep functions passing Context as argument, but vice-versa, calling Context.Bind() and passing FlowStep functions as arguments.
+This is the place where flow steps get actually executed, wrapped inside try-catch block, in case no problems have occurred. Otherwise the remaining steps are bypassed on first line of the function - the flow gets "short circuited" - and returns the context produced by failed step. So unit test code will not create a flow by calling FlowStep functions passing Context as argument, but vice-versa, calling Context.Bind() and passing FlowStep functions as arguments.
 
 
 
