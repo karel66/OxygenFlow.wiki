@@ -1,6 +1,7 @@
 # Basic ideas
 
 The Flow is based on two types: Context structure which contains flow state and the FlowStep function which takes a Context instance as input and returns a (new) Context instance as output (doing some useful actions in between):
+
 `public delegate Flow.Context FlowStep(Flow.Context context);`
 
 So flow could be imagined something like this: Initial Context -> Step1 -> Context2 -> Step2 -> Context3 ->... -> Final Context
