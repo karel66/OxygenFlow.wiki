@@ -7,9 +7,9 @@ The Flow is based on two types: Context structure which contains flow state and 
 So flow could be imagined something like this: Initial Context -> Step1 -> Context2 -> Step2 -> Context3 ->... -> Final Context
 
 Context holds 4 objects (maybe nulls): 
-* Selenium driver instance - created as first step in any flow and used in subsequent steps to call the actual Selenium functionality
-* Selenium remote web element (if any) retrieved by the Selenium driver in a flow step
-* Collection of Selenium remote web elements (if any) retrieved by the Selenium driver in a flow step
+* Selenium driver instance - created as first step in any flow and used in subsequent steps to call Selenium functions
+* Selenium remote web element (if any) retrieved by the Selenium driver instance at some step
+* Collection of Selenium remote web elements (if any) retrieved by the Selenium driver instance at some step
 * Problem cause object - Selenium driver exception, custom string etc in case the flow step failed
 
 The crux of the whole flow is the Context Bind function. Those familiar with functional programming can recognize features of Maybe/Either/State monads here. By definition:
