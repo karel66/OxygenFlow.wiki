@@ -10,7 +10,7 @@ Context holds 4 objects (maybe nulls):
 * Selenium driver instance - created as first step in any flow and used in subsequent steps to call Selenium functions
 * Selenium remote web element (if any) retrieved by the Selenium driver instance at some step
 * Collection of Selenium remote web elements (if any) retrieved by the Selenium driver instance at some step
-* Problem cause object - Selenium driver exception, custom string etc in case the flow step failed
+* Problem cause object - Selenium driver exception, custom string etc in the case of failing flow step
 
 The crux of the whole flow is the Context Bind function. Those familiar with functional programming can recognize features of Maybe/Either/State monads here. By definition:
 ```
