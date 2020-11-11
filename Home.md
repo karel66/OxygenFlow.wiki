@@ -1,8 +1,8 @@
 # Basic ideas
 
-The Flow is based on two types: Context structure which holds flow state and FlowStep function type which takes Context instance as input and returns a (new) Context instance as output (doing some useful actions in between):
+OxygenFlow logic is based on two main types: **Context** structure which holds flow state and **FlowStep** function type which takes Context instance as input and returns a (new) Context instance as output, doing some useful actions in between:
 
-`public delegate Flow.Context FlowStep(Flow.Context context);`
+`public delegate Context FlowStep(Context context);`
 
 So flow could be imagined something like this: Initial Context -> Step1 -> Context2 -> Step2 -> Context3 ->... -> Final Context
 
