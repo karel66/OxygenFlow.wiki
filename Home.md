@@ -6,11 +6,11 @@ OxygenFlow logic is based on two main types: **Context** structure which holds f
 
 So flow could be imagined something like this: Initial Context -> Step1 -> Context2 -> Step2 -> Context3 ->... -> Final Context
 
-Context holds 4 objects (maybe nulls): 
-* Selenium driver instance - created as first step in any flow and used in subsequent steps to call Selenium functions
-* Selenium remote web element (if any) retrieved by the Selenium driver instance at some step
-* Collection of Selenium remote web elements (if any) retrieved by the Selenium driver instance at some step
-* Problem cause object - Selenium driver exception, custom string etc in the case of failing flow step
+Context contains 4 objects (maybe null references): 
+* Driver - an instance of type OpenQA.Selenium.Remote.RemoteWebDriver - created as first step in any flow and used in subsequent steps to call Selenium methods
+* Element - an instance of type OpenQA.Selenium.Remote.RemoteWebElement retrieved by the Driver at some step
+* Collection - an instance of type ReadOnlyCollection<OpenQA.Selenium.IWebElement> retrieved by the Driver at some step
+* Problem - an instance of Object - Selenium driver exception, custom string etc in the case of failure
 
 The crux of the whole flow is the Context Bind function. Those familiar with functional programming can recognize features of Maybe/Either/State monads here. By definition:
 ```
