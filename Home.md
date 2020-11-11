@@ -1,6 +1,6 @@
 # Basic ideas
 
-The Flow is based on two types: Context structure which contains flow state and the FlowStep function which takes a Context instance as input and returns a (new) Context instance as output (doing some useful actions in between):
+The Flow is based on two types: Context structure which holds flow state and FlowStep function type which takes Context instance as input and returns a (new) Context instance as output (doing some useful actions in between):
 
 `public delegate Flow.Context FlowStep(Flow.Context context);`
 
