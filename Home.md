@@ -30,7 +30,9 @@ public Context Bind(FlowStep step)
     }
 }
 ```
-This is the place where flow steps get actually executed, wrapped inside try-catch block, in case no problems have occurred. Otherwise the remaining steps are bypassed on first line of the function - the flow gets "short circuited" - and returns the context produced by failed step. So unit test code will not create a flow by calling FlowStep functions passing Context as argument, but vice-versa, calling Context.Bind() and passing FlowStep functions as arguments.
+This is the place where flow steps get actually executed, wrapped inside try-catch block. In case an exception is thrown inside a step the code execution control remains in the flow, but remaining steps are bypassed (see first line of the function) - the flow gets "short circuited" - and returns the context produced by the failed step. 
+
+Hence unit test code will not create flow sequence by calling "step" functions passing Context as argument, but vice-versa, passing "step" functions as arguments to Context.Bind().
 
 
 
